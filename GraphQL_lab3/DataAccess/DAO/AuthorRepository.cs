@@ -19,15 +19,11 @@ namespace GraphQL.DataAccess.DAO
         }
 
         // 4. Вывести справку о заданном авторе
-        public Author GetAuthorById(int id)
+        public Author? GetAuthorById(int id)
         {
-            var author = _context.Author
+            return _context.Author
                 .Include(a => a.Articles)
-                .Where(a => a.AuthorId == id)
-                .FirstOrDefault();
-
-            if (author != null) return author;
-            return null!;
+                .FirstOrDefault(a => a.AuthorId == id);
         }
 
         public async Task<Author> CreateAuthor(Author author)

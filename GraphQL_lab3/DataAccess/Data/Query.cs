@@ -24,7 +24,7 @@ namespace GraphQL.DataAccess.Data
         }
 
         // 4. Вывести справку о заданном авторе
-        public Author GetAuthorInfo(int authorId, [Service] AuthorRepository repo)
+        public Author? GetAuthorInfo(int authorId, [Service] AuthorRepository repo)
         {
             return repo.GetAuthorById(authorId);
         }
